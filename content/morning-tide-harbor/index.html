@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="description" content="站在灯塔下的栈桥上，看晨光越过礁石，渔船驶向海面。" />
+    <title>朝潮湾 · 灯塔小渔港</title>
+    <link rel="icon" href="data:," />
+    <style>
+      html,
+      body,
+      canvas {
+        display: block;
+        margin: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+      }
+      html {
+        background: #efc9b1;
+      }
+      canvas {
+        touch-action: none;
+        cursor: grab;
+        user-select: none;
+        outline: none;
+      }
+      canvas:active {
+        cursor: grabbing;
+      }
+    </style>
+    <script defer src="vendor/three.min.js"></script>
+    <script defer src="js/workshop.js"></script>
+    <script defer src="js/foliage.js"></script>
+    <script defer src="js/headland.js"></script>
+    <script defer src="js/wharf.js"></script>
+    <script defer src="js/daybreak.js"></script>
+    <script defer src="js/tide.js"></script>
+    <script defer src="js/lens.js"></script>
+    <script defer src="js/walk.js"></script>
+    <script defer src="js/main.js"></script>
+  </head>
+  <body>
+    <canvas tabindex="0" aria-label="在朝潮湾木栈桥上拖动环视，滚轮变焦，WASD 或方向键行走"></canvas>
+  </body>
+</html>
