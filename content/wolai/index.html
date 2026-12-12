@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>我来 · 这次，我来出。｜AI 信奥教练概念片</title>
+  <meta name="description" content="孩子想赢 AI 教练一次。只有 1 元、3 元和 4 元的硬币，他能找到一个让贪心算法输掉的金额吗？">
+  <link rel="canonical" href="https://zcxxcz.github.io/content/wolai/">
+  <link rel="icon" href="/favicon.svg">
+  <meta name="theme-color" content="#07080c">
+  <meta property="og:type" content="video.other">
+  <meta property="og:title" content="我来 · 这次，我来出。">
+  <meta property="og:description" content="由你做主的 AI 信奥教练。60 秒中文概念片。">
+  <meta property="og:url" content="https://zcxxcz.github.io/content/wolai/">
+  <meta property="og:image" content="https://zcxxcz.github.io/content/wolai/poster.jpg">
+  <meta property="og:image:width" content="1920">
+  <meta property="og:image:height" content="1080">
+  <meta property="og:image:alt" content="《这次，我来出。》海报，银色、蓝色和橙色的三枚硬币">
+  <meta name="twitter:card" content="summary_large_image">
+  <style>
+    :root { color-scheme: dark; font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; color: #f7f8fc; background: #07080c; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100svh; background: radial-gradient(ellipse at 66% 35%, #12182a 0, transparent 65%); }
+    .wrap { width: min(1180px, 94vw, max(760px, calc((100svh - 235px) * 16 / 9))); margin: 0 auto; }
+    header, .row, .links, a, button { display: flex; align-items: center; }
+    header, .row { justify-content: space-between; gap: 18px; }
+    header { height: clamp(64px, 8vh, 90px); }
+    .links { gap: 24px; }
+    a, button { min-height: 44px; gap: 8px; font: inherit; font-size: 14px; text-decoration: none; background: transparent; border: none; padding: 0; color: #c4c9d6; cursor: pointer; }
+    a:hover, button:hover { color: white; }
+    :focus-visible { outline: 3px solid #8cc4ff; outline-offset: 3px; }
+    svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    [hidden] { display: none !important; }
+    .screen { position: relative; border-radius: 18px; overflow: hidden; box-shadow: 0 16px 50px #0005; background: #000; }
+    .screen:focus-within { outline: 2px solid #80afff; outline-offset: 4px; }
+    video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; }
+    #start { position: absolute; inset: 0; width: 100%; height: 100%; justify-content: center; box-shadow: inset 0 0 0 1px #ffffff18; border-radius: inherit; }
+    #start span { position: absolute; left: 43%; top: 48%; display: grid; place-items: center; width: 7.5%; aspect-ratio: 1; background: #fffffff5; color: #101522; border-radius: 50%; box-shadow: 0 0 0 7px #ffffff18, 0 4px 24px #0004; transform: translate(-50%,-50%); transition: scale .18s; }
+    #start svg { fill: currentColor; width: 42%; height: 42%; stroke: none; }
+    @media (hover:hover) and (prefers-reduced-motion:no-preference) {
+      #start:hover span { scale: 1.06; transform-origin: 0 0; }
+    }
+    .row { margin: 26px 0 14px; }
+    h1 { font-size: clamp(23px, 3vw, 34px); font-weight: 650; margin: 0; letter-spacing: -.03em; }
+    h1 b { color: #91c3ff; font-weight: inherit; }
+    .spec { font-size: 14px; color: #b2b9ca; white-space: nowrap; font-variant-numeric: tabular-nums; }
+    p { margin: 0; line-height: 1.75; color: #bac1d0; text-wrap: pretty; }
+    footer { padding: 20px 0 36px; color: #929aaf; font-size: 13px; line-height: 1.65; }
+    #message { margin-top: 15px; color: #ffd3a1; }
+    @media(max-width: 760px) {
+      .wrap { width: calc(100% - 32px); }
+      header { height: 64px; }
+      .links { gap: 16px; }
+      a, button { font-size: 13px; gap: 5px; }
+      .screen { border-radius: 11px; }
+      #start span { box-shadow: 0 0 0 4px #ffffff1f; width: 8%; }
+      .row { align-items: flex-start; flex-direction: column; gap: 10px; margin-top: 23px; }
+      .spec { font-size: 13px; }
+      p { font-size: 15px; }
+    }
+    @media(max-height: 500px) and (orientation:landscape) {
+      .wrap { width: min(100vw, 177.77svh); }
+      header { height: 46px; }
+      .screen { border-radius: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg>内容与作品</a>
+      <div class="links">
+        <button id="copy" type="button" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 15 6-6M7 12l-2 2a4 4 0 0 0 6 6l4-4m2-4 2-2a4 4 0 0 0-6-6L9 8"/></svg>
+          <span aria-live="polite">复制链接</span>
+        </button>
+        <a href="wolai.mp4" download="我来-这次我来出.mp4">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>下载短片
+        </a>
+      </div>
+    </header>
+    <main>
+      <div class="screen">
+        <video controls playsinline preload="none" poster="poster.jpg" width="1920" height="1080" aria-label="我来，AI 信奥教练概念片《这次，我来出。》">
+          <source src="wolai.mp4" type="video/mp4">
+          <track kind="captions" src="zh.vtt" srclang="zh-CN" label="简体中文">
+          <a href="wolai.mp4">直接观看 MP4</a>
+        </video>
+        <button id="start" type="button" aria-label="播放短片《这次，我来出。》" hidden>
+          <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.9Q6 2.6 8 3.8L20 11q1.6 1 0 2L8 20.2Q6 21.4 6 19Z"/></svg></span>
+        </button>
+      </div>
+      <p id="message" role="status" hidden>视频加载失败，请重试或通过上方的「下载短片」观看。</p>
+      <div class="row">
+        <h1>由你做主的 <b>AI 信奥教练</b></h1>
+        <span class="spec">60 秒　·　1080p　·　普通话</span>
+      </div>
+      <p>「今天，想练点什么？」<br>「我想……赢你一次。」</p>
+    </main>
+    <footer>界面和练习记录仅作演示，角色由 AI 配音。</footer>
+  </div>
+  <script>
+    const film = document.querySelector("video");
+    const start = document.getElementById("start");
+    const message = document.getElementById("message");
+    const copy = document.getElementById("copy");
+    film.controls = false;
+    start.hidden = false;
+    start.addEventListener("click", async () => {
+      start.hidden = true;
+      film.controls = true;
+      film.focus({preventScroll: true});
+      if (matchMedia("(orientation:landscape) and (max-height:500px)").matches) {
+        film.scrollIntoView({block: "center"});
+      }
+      try { await film.play(); }
+      catch (error) {
+        if (error.name !== "AbortError") message.hidden = false;
+      }
+    });
+    film.addEventListener("playing", () => { message.hidden = true; });
+    film.addEventListener("error", () => { message.hidden = false; });
+    if (navigator.clipboard?.writeText) {
+      copy.hidden = false;
+      copy.addEventListener("click", async () => {
+        const url = document.querySelector("link[rel=canonical]").href;
+        try {
+          await navigator.clipboard.writeText(url);
+          const label = copy.querySelector("span");
+          label.textContent = "已复制";
+          setTimeout(() => { label.textContent = "复制链接"; }, 2200);
+        } catch { window.prompt("复制短片链接", url); }
+      });
+    }
+  </script>
+</body>
+</html>
