@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf9f5">
+  <meta name="description" content="跟着七组对照图和短视频，动手调好座高、座深、腰托、后仰、扶手、头枕和桌面。">
+  <title>人体工学椅调节指南</title>
+  <link rel="stylesheet" href="guide.css">
+  <script src="guide.js" defer></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="chair" viewBox="0 0 32 32">
+      <path d="M6 6Q5 4 8 3h3q2 0 2 2l2 9q0 2-2 2h-3q-2 0-2-2Z" fill="currentColor" stroke="none"/>
+      <path d="M6 11l2 7q1 2 4 2h13M17 21v5m-7 2v-1l7-2 7 2v1M19 11h6m-3 0v6" stroke-width="2.2"/>
+      <path d="M13 18H26" stroke-width="3.7"/>
+    </symbol>
+    <symbol id="book" viewBox="0 0 24 24"><path d="M12 6c-3-2-6-2-10-1v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1ZM12 6v14"/></symbol>
+    <symbol id="list" viewBox="0 0 24 24"><path d="M8 4H5q-1 0-1 2v14q0 1 2 1h12q2 0 2-1V6q0-2-2-2h-2M8 4q0-2 2-2h4q2 0 2 2t-2 2h-4q-2 0-2-2Zm0 10 3 3 5-6"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path d="M6 4q0-2 2-1l13 8q2 1 0 2L8 21q-2 1-2-1Z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4.5"/></symbol>
+    <symbol id="replay" viewBox="0 0 24 24"><path d="M5 9a8 8 0 1 1 0 6M4 4v6h6"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></symbol>
+    <symbol id="exit" viewBox="0 0 24 24"><path d="M9 4v5H4m16 0h-5V4m0 16v-5h5M4 15h5v5"/></symbol>
+    <symbol id="bulb" viewBox="0 0 24 24"><path d="M9 17c0-3-4-4-4-9a7 7 0 1 1 14 0c0 5-4 6-4 9Zm0 3h6m-5 2h4M9 8q.2-2 2-3"/></symbol>
+    <symbol id="right" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="tick" viewBox="0 0 24 24"><path d="m5 12 5 5L20 7" stroke-width="2.6"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+  </svg>
+  <header>
+    <div class="wrap top">
+      <div class="brand">
+        <span class="emblem"><svg><use href="#chair"/></svg></span>
+        <h1>人体工学椅调节指南</h1>
+      </div>
+      <div class="tools">
+        <button id="openHelp" aria-label="使用说明与参考资料" aria-haspopup="dialog"><svg><use href="#book"/></svg><span>使用说明</span></button>
+        <button id="openCheck" aria-haspopup="dialog"><svg><use href="#list"/></svg>坐姿自查</button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="lesson">
+      <section class="viewer" aria-label="对照图与视频演示">
+        <div class="art">
+          <img id="picture" width="1440" height="1080" alt="臀部靠后，大腿接近水平，双脚踩实地面" src="media/seat.webp">
+          <video id="film" muted playsinline preload="none" aria-label="调节动作演示，无声中文字幕" hidden></video>
+          <p id="issue" role="alert" hidden></p>
+        </div>
+        <div class="player">
+          <button id="watch"><i><svg><use href="#play"/></svg></i><span>播放演示</span></button>
+          <span class="time" id="now">0:00</span>
+          <input type="range" id="seek" min="0" max="12" step=".05" value="0" aria-label="视频进度">
+          <span class="time">0:12</span>
+          <button id="expandBtn" aria-label="放大查看" title="放大查看"><svg><use href="#expand"/></svg></button>
+        </div>
+      </section>
+      <div class="heading">
+        <div class="meta"><span id="part">01</span><span class="of">/ 07</span><span id="category">座椅高度</span></div>
+        <h2 id="title" tabindex="-1">让双脚稳稳踩地</h2>
+      </div>
+      <div class="directions">
+        <ol id="actions"></ol>
+        <section class="compare" aria-label="坐姿对照">
+          <div class="states">
+            <span>对照图</span>
+            <div role="group" aria-label="切换示意图">
+              <button type="button" data-mode="a"></button>
+              <button type="button" data-mode="good"></button>
+              <button type="button" data-mode="b"></button>
+            </div>
+          </div>
+          <p class="finding" aria-live="polite"></p>
+        </section>
+        <div class="why"><svg><use href="#bulb"/></svg><p><strong>为什么这样调</strong><span id="reason"></span></p></div>
+      </div>
+      <div class="stepper">
+        <button id="back"><svg class="flip"><use href="#right"/></svg>上一步</button>
+        <button class="primary" id="next"><span>下一步 · 座深</span><svg><use href="#right"/></svg></button>
+      </div>
+    </div>
+    <nav aria-label="选择调节步骤">
+      <div class="section-title"><h2>调节步骤</h2><span>点击图片，跳到想调的部位</span></div>
+      <div class="chapters"></div>
+    </nav>
+    <footer>坐一会儿就换个姿势，记得起身活动。<button id="sources">查看参考资料 <svg><use href="#book"/></svg></button></footer>
+    <noscript><p>打开浏览器的 JavaScript 功能可进行图片对比和坐姿自查。也可以直接阅读下方各步说明。</p></noscript>
+    <!-- Every lesson is readable and indexed even without the interactive presentation. -->
+    <div id="lessons">
+      <section data-file="seat" data-label="座高" data-name="座椅高度">
+        <h2>让双脚稳稳踩地</h2>
+        <img loading="lazy" src="media/seat.webp" alt="大腿接近水平，脚跟与前脚掌同时踩地">
+        <ol>
+          <li>坐到椅子最里面，找到<strong>坐垫下的升降拨杆</strong>。</li>
+          <li>坐着提起拨杆可降低座面。想升高时，<strong>先抬起臀部</strong>再拨杆，然后坐回去试。</li>
+        </ol>
+        <dl>
+          <dt>过高</dt><dd>脚跟悬空，坐垫前沿压腿。试着降低座面。</dd>
+          <dt>合适</dt><dd>脚底踩实，大腿近水平，膝盖和臀部大致同高。</dd>
+          <dt>过低</dt><dd>膝盖明显高于髋部。试着把座面升高一点。</dd>
+        </dl>
+        <p>脚底能分担一部分重量，大腿就不容易压在坐垫边缘。双脚踩不实，人也容易往前滑。</p>
+        <strong>双脚踩稳，大腿下方没有压迫感</strong>
+        <a href="media/seat.mp4">播放座高演示</a>
+      </section>
+      <section data-file="depth" data-label="座深" data-name="坐垫深度">
+        <h2>膝窝留出两三指</h2>
+        <img loading="lazy" src="media/depth.webp" alt="膝窝与坐垫前沿的空隙能放进两三根手指">
+        <ol>
+          <li>臀部靠后，背贴椅背。把手指横放在<strong>膝窝和坐垫前沿之间</strong>，量一下空隙。</li>
+          <li>按住座深调节键，前后滑动坐垫，再松手锁定。<strong>座深固定</strong>时只需检查空隙。</li>
+        </ol>
+        <dl>
+          <dt>过深</dt><dd>坐垫顶住膝窝。把坐垫往后收，直到膝窝没有压迫。</dd>
+          <dt>合适</dt><dd>腰背能靠住，膝窝留约两三指，大腿得到承托。</dd>
+          <dt>过浅</dt><dd>大腿悬空太多，臀部受力集中。把坐垫向前移。</dd>
+        </dl>
+        <p>坐垫托住大腿能分散臀部压力。膝窝有空隙，你就不用为了躲开坐垫前沿而往前挪。</p>
+        <strong>背靠稳时，坐垫前沿没有顶住膝窝</strong>
+        <a href="media/depth.mp4">播放座深演示</a>
+      </section>
+      <section data-file="lumbar" data-label="腰托" data-name="腰部支撑">
+        <h2>让腰托贴住腰窝</h2>
+        <img loading="lazy" src="media/lumbar.webp" alt="腰托凸起处贴合后腰自然内凹的位置">
+        <ol>
+          <li>摸到<strong>后腰自然内凹处</strong>。上下移动腰托或椅背，让最凸的地方对准这里。</li>
+          <li>如果能调前后，从最浅开始，一点点往前调。<strong>放松腰背</strong>，感觉刚好贴住就停。</li>
+        </ol>
+        <dl>
+          <dt>太顶</dt><dd>腰被推着往前，身体总想躲开。把腰托往后收。</dd>
+          <dt>合适</dt><dd>腰窝有承托，背部还能自然贴住椅背。</dd>
+          <dt>悬空</dt><dd>腰后有空隙。先检查高度，再把腰托调近一点。</dd>
+        </dl>
+        <p>后腰本来就有一段向内的弧线。托住这段弧线，可以让背部放松，免去一直用力挺腰。</p>
+        <strong>后腰有支撑，没有局部顶压感</strong>
+        <a href="media/lumbar.mp4">播放腰托演示</a>
+      </section>
+      <section data-file="tilt" data-label="后仰" data-name="椅背角度与阻力">
+        <h2>让椅背分担重量</h2>
+        <img loading="lazy" src="media/tilt.webp" alt="身体轻靠椅背，躯干与大腿的夹角约为一百至一百一十度">
+        <ol>
+          <li>扶稳扶手，解开后仰锁。轻靠椅背，先试<strong>躯干与大腿夹角约 100～110°</strong>。</li>
+          <li>一靠就倒，调大底盘阻力。要用脚蹬才动，就调小。自动调节款可以跳过这一步。</li>
+        </ol>
+        <dl>
+          <dt>太躺</dt><dd>手够不到键盘，脖子往前伸。把椅背调直一点。</dd>
+          <dt>合适</dt><dd>背能自然靠住，又能轻松使用键鼠。角度可微调。</dd>
+          <dt>太直</dt><dd>如果背部用力绷着，试着略微后仰，放松上身。</dd>
+        </dl>
+        <p>轻轻后靠时，椅背会承担一部分上身重量。打字和阅读时可以换个角度，让身体经常动一动。</p>
+        <strong>轻靠椅背时，手仍能轻松够到键鼠</strong>
+        <a href="media/tilt.mp4">播放椅背演示</a>
+      </section>
+      <section data-file="arms" data-label="扶手" data-name="扶手高度">
+        <h2>肩膀放松，前臂有托</h2>
+        <img loading="lazy" src="media/arms.webp" alt="上臂靠近身体，扶手轻托前臂，手腕平直">
+        <ol>
+          <li>耸一下肩，再完全放松。大臂自然垂在身体两侧，<strong>手肘弯约 90°</strong>。</li>
+          <li>由低往高调扶手，刚碰到前臂就停。如果扶手挡桌沿，调低或收短，用桌面承托前臂。</li>
+        </ol>
+        <dl>
+          <dt>过高</dt><dd>手肘被抬起，肩膀跟着耸起。把扶手降一点。</dd>
+          <dt>合适</dt><dd>前臂轻放，肩膀自然下沉，手腕和前臂近乎一线。</dd>
+          <dt>过低</dt><dd>手臂悬空或身体歪向一侧。抬高扶手，轻托前臂。</dd>
+        </dl>
+        <p>手臂也有重量。前臂得到适当支撑，肩颈就不用一直出力。扶手太高反而让肩膀无法放松。</p>
+        <strong>肩膀放松，手肘靠近身体，手腕平直</strong>
+        <a href="media/arms.mp4">播放扶手演示</a>
+      </section>
+      <section data-file="head" data-label="头枕" data-name="头枕位置">
+        <h2>给后脑留出空间</h2>
+        <img loading="lazy" src="media/head.webp" alt="目视前方，头枕靠近后脑下部，不把头推向前方">
+        <ol>
+          <li>先看正前方，保持下巴自然。<strong>打字时不必贴着头枕</strong>，也不用刻意把头往后仰。</li>
+          <li>稍微后靠，上下移动或转动头枕，托住<strong>后脑下部</strong>。没有头枕可直接跳过。</li>
+        </ol>
+        <dl>
+          <dt>太靠前</dt><dd>下巴被压低，头往前探。把头枕向后移或转开。</dd>
+          <dt>合适</dt><dd>工作时能自然平视，后仰休息时能轻松靠住。</dd>
+          <dt>太低</dt><dd>头枕抵在肩颈附近。试着调高，对准后脑下部。</dd>
+        </dl>
+        <p>手拎重物离身体越远，手臂越费力。头往前伸时也一样，颈部肌肉得更用力才能稳住头。</p>
+        <strong>平视时头没有被头枕推向前方</strong>
+        <a href="media/head.mp4">播放头枕演示</a>
+      </section>
+      <section data-file="desk" data-label="桌面" data-name="屏幕与键鼠">
+        <h2>抬眼就能看清屏幕</h2>
+        <img loading="lazy" src="media/desk.webp" alt="屏幕正对身体，上沿约与眼睛齐平，键鼠在肘部附近">
+        <ol>
+          <li>屏幕放在<strong>正前方约一臂远</strong>，上沿约与眼睛齐平。长时间用笔记本，可垫高并外接键鼠。</li>
+          <li>把键鼠拉近，放在肘部或稍低的高度。桌子太高又不能调时，<strong>升高椅子，脚下加脚踏</strong>。</li>
+        </ol>
+        <dl>
+          <dt>过高</dt><dd>要抬下巴才能看清。降低显示器，让脖子放松。</dd>
+          <dt>合适</dt><dd>头颈自然，视线稍向下，手不用前伸就能打字。</dd>
+          <dt>过低</dt><dd>经常低头看屏幕。垫高显示器，字太小先放大字号。</dd>
+        </dl>
+        <p>屏幕决定头朝哪里，键鼠决定肩膀往哪里伸。两处都顺手，工作时才能继续靠着椅背。</p>
+        <strong>看清屏幕不用伸脖子，打字不用耸肩</strong>
+        <a href="media/desk.mp4">播放桌面演示</a>
+      </section>
+    </div>
+  </main>
+  <dialog id="help" aria-labelledby="helpTitle">
+    <div class="dialog-top"><h2 id="helpTitle">怎样跟着调</h2><button data-close aria-label="关闭"><svg><use href="#close"/></svg></button></div>
+    <div class="copy">
+      <p>穿上平时工作的鞋，坐到椅子里，从座高开始。每次只改一项，坐回平时的位置再判断。</p>
+      <p>点“播放演示”看两种错误怎样调整，或在“对照图”中点选一种状态，停下来看细节。每步都有一段 12 秒的无声动画。</p>
+      <p>图里画的是通用椅子，拨杆和旋钮的位置因型号而异。找不到某项调节时，可以只检查坐感。角度和距离是参考起点，以放松、能活动为准。</p>
+      <p>坐一会儿再做一次自查。建议每小时离开屏幕活动 5～10 分钟。</p>
+      <h3 id="refTitle" tabindex="-1">参考资料</h3>
+      <a href="https://www.ccohs.ca/oshanswers/ergonomics/office/chair_adjusting.html" target="_blank" rel="noopener noreferrer">加拿大职业健康安全中心 · 调节办公椅 ↗</a>
+      <a href="https://www.osha.gov/etools/computer-workstations/components/chairs" target="_blank" rel="noopener noreferrer">美国职业安全与健康管理局 · 座椅支撑 ↗</a>
+      <a href="https://ergonomics.ucla.edu/office-ergonomics/postural-guide" target="_blank" rel="noopener noreferrer">加州大学洛杉矶分校 · 坐姿与角度 ↗</a>
+      <a href="https://rmi.colostate.edu/ergonomics/officecomputer-ergonomics/workstation-set-up-tips/" target="_blank" rel="noopener noreferrer">科罗拉多州立大学 · 椅背阻力与桌面 ↗</a>
+      <a href="https://www.worksiteinternational.com/blog/to-headrest-or-not-to-headrest" target="_blank" rel="noopener noreferrer">Worksite International · 头枕与后仰 ↗</a>
+      <a href="https://www.hse.gov.uk/msd/dse/good-posture.htm" target="_blank" rel="noopener noreferrer">英国健康与安全执行局 · 工位示意图 ↗</a>
+      <a href="https://www.hse.gov.uk/msd/dse/work-routine.htm" target="_blank" rel="noopener noreferrer">英国健康与安全执行局 · 活动与休息 ↗</a>
+    </div>
+  </dialog>
+  <dialog id="check" aria-labelledby="checkTitle">
+    <div class="dialog-top"><h2 id="checkTitle">坐姿自查</h2><button data-close aria-label="关闭"><svg><use href="#close"/></svg></button></div>
+    <p id="summary" aria-live="polite"></p>
+    <div id="items"></div>
+    <div class="choices">
+      <button id="clear">重新自查</button>
+      <button class="primary" id="go">查看未完成项</button>
+    </div>
+  </dialog>
+</body>
+</html>
